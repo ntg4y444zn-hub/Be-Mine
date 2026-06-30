@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You be mine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            width: 350px;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            height: 50px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #e0245e;
+            color: white;
+            flex-grow: 1;
+        }
+
+        #yesBtn:hover {
+            background-color: #c21849;
+        }
+
+        #noBtn {
+            background-color: #f1f1f1;
+            color: #333;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="quizCard">
+        <h2 id="question">🌸 Will you be mine? 🌸</h2>
+        <div class="btn-container">
+            <button class="btn" id="yesBtn">YES ❤️</button>
+            <button class="btn" id="noBtn">NO 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const card = document.getElementById('quizCard');
+
+        // 'NO' বাটনের ওপর মাউস বা টাচ আনলে সেটি দূরে সরে যাবে
+        function moveNoButton() {
+            // কার্ডের ভেতরের সীমানা মেপে বাটনটিকে র্যান্ডম জায়গায় পাঠানো হচ্ছে
+            const cardWidth = card.clientWidth;
+            const cardHeight = card.clientHeight;
+
+            // বাটনের সাইজ অনুযায়ী বাউন্ডারি সেট করা
+            const maxX = cardWidth - noBtn.clientWidth - 20;
+            const maxY = cardHeight - noBtn.clientHeight - 20;
+
+            const randomX = Math.floor(Math.random() * maxX) + 10;
+            const randomY = Math.floor(Math.random() * maxY) + 10;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton); // ফোনের জন্য
+
+        // 'YES' বাটনে ক্লিক করলে যা হবে
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "🎉 I Love You! ❤️🥰";
+            noBtn.style.display = 'none'; // 
+            yesBtn.style.display = 'none'; // 
+        });
+    </script>
+
+</body>
+</html>
+</body>
+</html>
